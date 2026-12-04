@@ -24,25 +24,22 @@
 ## Steps for running inference with W2V2-LL4300-Pro-SM
 The following steps are to be followed if you wish to use W2V2-LL4300-Pro-SM for inference on your data.
 
-0. Install SpeechBrain
-```
-git clone https://github.com/speechbrain/speechbrain.git
-cd speechbrain
-pip install -r requirements.txt
-pip install --editable .
-```
-1. Clone this repository:
+0. Clone this repository:
 ```
 git clone https://github.com/spoglab-stanford/w2v2-pro-sm
 ```
-2. Navigate to the W2V2-LL4300-Pro-SM folder in the repository
+1. Navigate to the W2V2-LL4300-Pro-SM folder in the repository
 ```
-cd ../w2v2-pro-sm/speechbrain/recipes/W2V2-LL4300-Pro-SM
+cd w2v2-pro-sm/speechbrain/recipes/W2V2-LL4300-Pro-SM
 ```
-3. Create and activate a new conda virtual environment using the required packages to run the model
+2. Create and activate a new conda virtual environment using the required packages to run the model
 ```
 conda env create -f environment.yaml
 conda activate w2v2-ll4300-pro-sm
+```
+3. Install the copy of SpeechBrain included in this repository into that environment (the recipe depends on its modifications and does not run with the official SpeechBrain release):
+```
+pip install --editable ../..
 ```
 4. Create a new directory named after the seed you set in ../hparams/train_1_w2v2_2dnn_WA_LL4300_asr_bbcor_concat.yaml that will hold your model outputs with a subdirectory named myst-checkpoints. Refer to the file tree at the top of this page for more details.
 
