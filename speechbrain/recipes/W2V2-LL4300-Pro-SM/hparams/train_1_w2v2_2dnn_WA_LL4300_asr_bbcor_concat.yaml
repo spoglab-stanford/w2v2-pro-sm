@@ -1,6 +1,6 @@
 # Seed needs to be set at top of yaml, before objects with parameters are made
 #change seed depending on which result folder you want things to be saved to
-seed: #CHANGE
+seed: 2025 #CHANGE
 __set_seed: !apply:torch.manual_seed [!ref <seed>]
 
 # Dataset will be downloaded to the `data_original`
