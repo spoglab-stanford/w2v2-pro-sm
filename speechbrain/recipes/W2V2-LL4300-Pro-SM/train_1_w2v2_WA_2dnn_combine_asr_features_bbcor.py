@@ -251,9 +251,11 @@ def dataio_prep(hparams):
     @sb.utils.data_pipeline.provides("chi_true")
     def label_pipeline_chi(input):
         dict_map={"Non-Canonical":1,"Canonical":2,"Laughing":3,"Crying":4,"Junk":0}
-        if input in dict_map:
-            yield dict_map[input]
-        yield 0
+        if input not in dict_map:
+            raise ValueError(
+                f"Unrecognized label {input!r}; expected one of {sorted(dict_map)}"
+            )
+        yield dict_map[input]
 
     # Define datasets. We also connect the dataset with the data processing
     # functions defined above.
