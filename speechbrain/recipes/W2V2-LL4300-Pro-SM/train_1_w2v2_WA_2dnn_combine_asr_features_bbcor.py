@@ -277,8 +277,9 @@ if __name__ == "__main__":
 
     # Reading command line arguments.
     hparams_file, run_opts, overrides = sb.parse_arguments(sys.argv[1:])
-    #CHANGE if you are using GPU
-    run_opts['device'] = 'cpu'
+    # Runs on CPU unless a device is given on the command line (e.g. --device cuda:0).
+    if not any(a == "--device" or a.startswith("--device=") for a in sys.argv[1:]):
+        run_opts['device'] = 'cpu'
 
     # Initialize ddp (useful only for multi-GPU DDP training).
     sb.utils.distributed.ddp_init_group(run_opts)
