@@ -48,7 +48,7 @@ pip install --editable ../..
 5. Download the requisite model checkpoints from https://huggingface.co/spoglab/w2v2-pro-sm and place them in the correct locations according the file tree above.
 
 6. (If needed) Convert your CSVs to JSON. You can refer to the convert_to_json.py code or refer to the expected format in the sample_json folder.
-    - If you are doing inference, you can set the label to a random label (i.e. Junk) and ignore the statistical metrics the output will produce
+    - If you are doing inference, set `inference_only: True` in the hparams file so that the model is not trained further, set the label to any valid label (e.g. Junk), and ignore the statistical metrics the output will produce
 
 7. Update all the paths and seed in ../hparams/train_1_w2v2_2dnn_WA_LL4300_asr_bbcor_concat.yaml and train_1_w2v2_WA_2dnn_combine_asr_features_bbcor.py 
 

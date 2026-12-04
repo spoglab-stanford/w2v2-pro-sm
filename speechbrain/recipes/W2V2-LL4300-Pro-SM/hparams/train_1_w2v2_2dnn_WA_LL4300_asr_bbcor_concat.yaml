@@ -25,6 +25,9 @@ train_logger: !new:speechbrain.utils.train_logger.FileTrainLogger
 
 ckpt_interval_minutes: 15 # save checkpoint every N min
 
+# Set to True to label data with a saved checkpoint without any further training
+inference_only: False
+
 # Training parameters
 number_of_epochs: 10
 batch_size: 16
