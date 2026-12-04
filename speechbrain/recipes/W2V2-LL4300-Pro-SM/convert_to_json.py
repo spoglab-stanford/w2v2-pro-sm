@@ -40,10 +40,8 @@ for split, csv_path in csv_files.items():
     })
 
     # Prepend the appropriate prefix to the 'wav' column
-    if split in ["train", "dev"]:
-        df["wav"] = df["wav"].apply(lambda x: f"{train_dev_prefix}/{x}")
-    else:
-        df["wav"] = df["wav"].apply(lambda x: f"{test_prefix}{x}")
+    prefix = train_dev_prefix if split in ["train", "dev"] else test_prefix
+    df["wav"] = df["wav"].apply(lambda x: os.path.join(prefix, x))
 
     # Extract the file name (without extension) as the key
     df["key"] = df["wav"].apply(lambda x: os.path.splitext(os.path.basename(x))[0])
