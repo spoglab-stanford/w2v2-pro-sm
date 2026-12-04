@@ -1,5 +1,7 @@
 # Employing self-supervised learning models for cross-linguistic child speech maturity classification
 
+This repository contains the code and configuration for running the W2V2-LL4300-Pro-SM model reported in the paper.
+
 ```
 /path/to/w2v2-pro-sm/speechbrain/recipes/W2V2-LL4300-Pro-SM
 ├── 2025 (example seed)
